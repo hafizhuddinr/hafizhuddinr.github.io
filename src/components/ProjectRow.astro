@@ -1,14 +1,15 @@
 ---
 import Figure from './Figure.astro';
-import { url } from '../data/util';
+import { url, showDrafts } from '../data/util';
 import type { CollectionEntry } from 'astro:content';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const d = project.data;
+const hasMedia = !!d.cover || showDrafts;
 ---
 <li class="row">
-  <a class="hit" href={url(`projects/${project.id}/`)}>
-    <div class="media"><Figure src={d.cover} alt={d.coverAlt} hint={d.coverHint} ratio="3 / 2" /></div>
+  <a class={`hit${hasMedia ? '' : ' solo'}`} href={url(`projects/${project.id}/`)}>
+    {hasMedia && <div class="media"><Figure src={d.cover} alt={d.coverAlt} hint={d.coverHint} ratio="3 / 2" /></div>}
     <div class="text">
       <h3>{d.title}{d.publish === 'draft' && <span class="draft ui">draft</span>}</h3>
       <p>{d.summary}</p>
@@ -22,6 +23,7 @@ const d = project.data;
     display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s6);
     padding: var(--s6) 0; color: inherit; text-decoration: none;
   }
+  .hit.solo { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
   .hit:hover h3 { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
   h3 { font-size: var(--fs-h2); margin-bottom: var(--s3); }
   .meta { font-size: var(--fs-small); color: var(--steel); line-height: 1.5; }

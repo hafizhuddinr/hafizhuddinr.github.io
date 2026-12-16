@@ -1,11 +1,13 @@
 ---
 // Shows an image if `src` exists; otherwise a drawing-style empty frame
 // that says which photo or render belongs here.
-import { url } from '../data/util';
+import { url, showDrafts } from '../data/util';
 interface Props { src?: string; alt?: string; caption?: string; hint?: string; ratio?: string }
 const { src, alt = '', caption, hint = 'Photo or render to add', ratio = '4 / 3' } = Astro.props;
+// Placeholders only show while drafting (npm run dev / SHOW_DRAFTS=1); the live site shows nothing.
+const render = !!src || showDrafts;
 ---
-<figure class="fig" style={`--ratio:${ratio}`}>
+{render && <figure class="fig" style={`--ratio:${ratio}`}>
   {src ? (
     <img src={url(src)} alt={alt} loading="lazy" />
   ) : (
@@ -18,7 +20,7 @@ const { src, alt = '', caption, hint = 'Photo or render to add', ratio = '4 / 3'
     </div>
   )}
   {caption && <figcaption class="ui">{caption}</figcaption>}
-</figure>
+</figure>}
 <style>
   .fig { margin: 0; }
   img, .empty { width: 100%; aspect-ratio: var(--ratio); object-fit: cover; background: var(--sheet); border: var(--line); }

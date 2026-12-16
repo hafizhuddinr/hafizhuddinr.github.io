@@ -4,16 +4,17 @@ import TitleBlock from '../components/TitleBlock.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import Media from '../components/Media.astro';
 import { site, otherWork, skills, publications } from '../data/site';
-import { getProjects, url, cvHref } from '../data/util';
+import { getProjects, url, cvHref, showDrafts } from '../data/util';
 
 const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured);
 const inPubs = new Set(publications.map((p) => p.project));
 const minor = projects.filter((p) => !p.data.featured && !inPubs.has(p.id));
 const visible = new Set(projects.map((p) => p.id));
+const heroMedia = !!site.hero.src || showDrafts;
 ---
 <Base>
-  <section class="wrap hero">
+  <section class={`wrap hero${heroMedia ? '' : ' solo'}`}>
     <div class="intro">
       <h1>{site.name}</h1>
       <p class="headline">{site.headline}</p>
@@ -23,9 +24,11 @@ const visible = new Set(projects.map((p) => p.id));
         {cvHref && <a class="button" href={cvHref}>Download CV</a>}
       </p>
     </div>
-    <div class="hero-media">
-      <Media src={site.hero.src} poster={site.hero.poster} alt={site.hero.alt} hint={site.hero.hint} />
-    </div>
+    {heroMedia && (
+      <div class="hero-media">
+        <Media src={site.hero.src} poster={site.hero.poster} alt={site.hero.alt} hint={site.hero.hint} />
+      </div>
+    )}
   </section>
 
   <section class="wrap" aria-label="Profile">
@@ -78,6 +81,7 @@ const visible = new Set(projects.map((p) => p.id));
     display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s7);
     align-items: center; padding-top: var(--s7); padding-bottom: var(--s6);
   }
+  .hero.solo { grid-template-columns: minmax(0, 1fr); }
   h1 { margin-bottom: var(--s5); max-width: 12ch; }
   .headline { font-size: var(--fs-lead); line-height: 1.4; max-width: 34ch; }
   .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
