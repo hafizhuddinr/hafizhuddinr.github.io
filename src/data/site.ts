@@ -1,7 +1,7 @@
 // Everything personal that is not a project lives here.
 export const site = {
   name: 'Hafizhuddin Rasyid',
-  shortName: 'Hafizh Rasyid',
+  shortName: 'Hafizhuddin Rasyid',
   headline: 'I design robot grippers, tactile sensors and the mechanisms and electronics around them.',
   intro:
     'Master’s student in Biomechatronics Engineering at National Taiwan University, in the Robot Medical Mechatronics Lab. Before that, electrical engineering at Universitas Indonesia and four years building underwater and surface robots for competition.',
