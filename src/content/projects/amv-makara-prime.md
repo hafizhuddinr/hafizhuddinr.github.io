@@ -6,7 +6,7 @@ parent: amv-ui
 publish: draft
 context: AMV UI, Universitas Indonesia
 role: TODO, my role on this vehicle
-period: 2024
+period: "2024"
 status: Competed
 tools: []
 coverHint: Makara Prime out of the water, three-quarter view showing the frame
