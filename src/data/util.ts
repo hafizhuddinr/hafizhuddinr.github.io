@@ -7,9 +7,15 @@ export const url = (path = '') =>
 /** Drafts are visible in `npm run dev` (or with SHOW_DRAFTS=1), hidden in production builds. */
 export const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
 
-export async function getProjects() {
+/** All visible projects, including sub-projects. */
+export async function getAllProjects() {
   const all = await getCollection('projects', (p) => showDrafts || p.data.publish === 'public');
   return all.sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Top-level projects only (no `parent`): these are listed on the home page. */
+export async function getProjects() {
+  return (await getAllProjects()).filter((p) => !p.data.parent);
 }
 
 import { existsSync } from 'node:fs';

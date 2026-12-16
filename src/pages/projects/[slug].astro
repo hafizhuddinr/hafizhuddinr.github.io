@@ -3,18 +3,30 @@ import Base from '../../layouts/Base.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
 import Figure from '../../components/Figure.astro';
 import RevisionTable from '../../components/RevisionTable.astro';
+import CompetitionTable from '../../components/CompetitionTable.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
 import { render } from 'astro:content';
-import { getProjects, url } from '../../data/util';
+import { getAllProjects, url } from '../../data/util';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
-  return projects.map((project, i) => ({
-    params: { slug: project.id },
-    props: { project, next: projects[(i + 1) % projects.length] },
-  }));
+  const all = await getAllProjects();
+  return all.map((project) => {
+    // "Next" cycles through siblings: top-level projects, or the children of the same parent.
+    const siblings = all.filter((p) => p.data.parent === project.data.parent);
+    const i = siblings.findIndex((p) => p.id === project.id);
+    return {
+      params: { slug: project.id },
+      props: {
+        project,
+        next: siblings[(i + 1) % siblings.length],
+        parent: all.find((p) => p.id === project.data.parent),
+        children: all.filter((p) => p.data.parent === project.id),
+      },
+    };
+  });
 }
 
-const { project, next } = Astro.props;
+const { project, next, parent, children } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const rows = [
@@ -27,7 +39,9 @@ const rows = [
 ---
 <Base title={d.title} description={d.summary}>
   <article class="wrap">
-    <p class="back ui"><a href={url('#work')}>All work</a></p>
+    <p class="back ui">
+      {parent ? <>Part of <a href={url(`projects/${parent.id}/`)}>{parent.data.title}</a></> : <a href={url('#work')}>All work</a>}
+    </p>
     <header class="head">
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
@@ -45,6 +59,20 @@ const rows = [
     </div>
 
     <div class="prose"><Content /></div>
+
+    {d.competitions.length > 0 && (
+      <section class="section">
+        <h2>Competitions</h2>
+        <CompetitionTable competitions={d.competitions} />
+      </section>
+    )}
+
+    {children.length > 0 && (
+      <section class="section">
+        <h2>Builds</h2>
+        <ul class="children">{children.map((c) => <ProjectRow project={c} />)}</ul>
+      </section>
+    )}
 
     {d.revisions.length > 0 && (
       <section class="section">
@@ -68,7 +96,7 @@ const rows = [
     )}
 
     {next.id !== project.id && (
-      <p class="next ui">Next project: <a href={url(`projects/${next.id}/`)}>{next.data.title}</a></p>
+      <p class="next ui">{parent ? 'Next build' : 'Next project'}: <a href={url(`projects/${next.id}/`)}>{next.data.title}</a></p>
     )}
   </article>
 </Base>
@@ -85,6 +113,7 @@ const rows = [
   .video { aspect-ratio: 16 / 9; border: var(--line); background: var(--sheet); }
   .video iframe { width: 100%; height: 100%; border: 0; }
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--s5); }
+  .children { list-style: none; padding: 0; margin: 0; border-bottom: var(--line); }
   .next { margin-top: var(--s8); padding-top: var(--s4); border-top: var(--line); }
   @media (max-width: 52rem) { .top { grid-template-columns: 1fr; } }
 </style>

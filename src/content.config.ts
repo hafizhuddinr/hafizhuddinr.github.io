@@ -11,6 +11,7 @@ const projects = defineCollection({
     order: z.number(),                   // lower = higher on the home page
     publish: z.enum(['draft', 'public']).default('draft'),
     featured: z.boolean().default(true), // false = goes to "Other work"
+    parent: z.string().optional(),       // id of a parent project (e.g. amv-ui): shown on the parent page, not on home
 
     // Title block
     context: z.string(),                 // lab / company / team
@@ -28,6 +29,9 @@ const projects = defineCollection({
 
     // Revision table (optional): drawing-style version history
     revisions: z.array(z.object({ rev: z.string(), date: z.string().optional(), note: z.string() })).default([]),
+
+    // Competitions this build was entered in (optional)
+    competitions: z.array(z.object({ event: z.string(), year: z.string(), category: z.string().optional(), result: z.string() })).default([]),
 
     // Key figures (optional): only numbers you can back up
     figures: z.array(z.object({ value: z.string(), label: z.string() })).default([]),

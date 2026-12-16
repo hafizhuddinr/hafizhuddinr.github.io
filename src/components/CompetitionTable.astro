@@ -1,0 +1,23 @@
+---
+interface Comp { event: string; year: string; category?: string; result: string }
+interface Props { competitions: Comp[] }
+const { competitions } = Astro.props;
+---
+<table class="comp ui">
+  <caption class="visually-hidden">Competitions</caption>
+  <thead><tr><th scope="col">Competition</th><th scope="col">Year</th><th scope="col">Category</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    {competitions.map((c) => (
+      <tr><th scope="row">{c.event}</th><td>{c.year}</td><td>{c.category ?? ''}</td><td class="res">{c.result}</td></tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  .comp { width: 100%; border-collapse: collapse; border: var(--line-ink); background: var(--sheet); font-size: 0.9375rem; }
+  th, td { text-align: left; vertical-align: top; padding: var(--s2) var(--s3); border: var(--line); }
+  thead th { font-weight: 500; font-size: 0.75rem; color: var(--steel); border-bottom: var(--line-ink); }
+  tbody th { font-weight: 550; }
+  td:nth-child(2) { white-space: nowrap; color: var(--steel); }
+  .res { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 40rem) { thead th:nth-child(3), td:nth-child(3) { display: none; } }
+</style>
