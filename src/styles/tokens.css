@@ -1,0 +1,31 @@
+/* Design tokens. Change the look here first; components only use these variables. */
+:root {
+  /* Palette: drafting table, not a template */
+  --paper: #f2f4f3;      /* page background, cool light grey */
+  --sheet: #ffffff;      /* title block cells, figures */
+  --ink: #1b2631;        /* graphite: text and drawing lines */
+  --steel: #5c6970;      /* secondary text, field labels */
+  --rule: #c3cbcf;       /* hairlines, table borders */
+  --accent: #2450a6;     /* drafting blue: links, current revision */
+
+  /* Type */
+  --font-ui: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Source Serif 4 Variable', Georgia, serif;
+
+  /* Scale (≈1.25, set from a 17px body) */
+  --fs-small: 0.8125rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: 1.3125rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: 1.75rem;
+  --fs-h1: clamp(2.4rem, 5.2vw, 4.25rem);
+
+  /* Space */
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem;
+  --s5: 1.5rem;  --s6: 2rem;   --s7: 3rem;    --s8: 4.5rem; --s9: 7rem;
+
+  --measure: 66ch;
+  --page: 72rem;
+  --line: 1px solid var(--rule);
+  --line-ink: 1.5px solid var(--ink);
+}

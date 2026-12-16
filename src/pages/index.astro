@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import Media from '../components/Media.astro';
+import { site, otherWork, skills, publications } from '../data/site';
+import { getProjects, url, cvHref } from '../data/util';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const inPubs = new Set(publications.map((p) => p.project));
+const minor = projects.filter((p) => !p.data.featured && !inPubs.has(p.id));
+const visible = new Set(projects.map((p) => p.id));
+---
+<Base>
+  <section class="wrap hero">
+    <div class="intro">
+      <h1>{site.name}</h1>
+      <p class="headline">{site.headline}</p>
+      <p>{site.intro}</p>
+      <p class="actions">
+        <a class="button primary" href={`mailto:${site.email}`}>Email me</a>
+        {cvHref && <a class="button" href={cvHref}>Download CV</a>}
+      </p>
+    </div>
+    <div class="hero-media">
+      <Media src={site.hero.src} poster={site.hero.poster} alt={site.hero.alt} hint={site.hero.hint} />
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Profile">
+    <TitleBlock rows={site.person} cols={3} />
+  </section>
+
+  <section id="work" class="wrap block" aria-labelledby="work-h">
+    <h2 id="work-h">Work</h2>
+    {featured.length ? (
+      <ul class="list">{featured.map((p) => <ProjectRow project={p} />)}</ul>
+    ) : (
+      <p class="muted ui">Projects are being written up. Email me for details in the meantime.</p>
+    )}
+  </section>
+
+  {publications.length > 0 && (
+    <section class="wrap block" aria-labelledby="pub-h">
+      <h2 id="pub-h">Publications</h2>
+      <ul class="rows">
+        {publications.map((pub) => {
+          const href = pub.href || (visible.has(pub.project) ? url(`projects/${pub.project}/`) : '');
+          return (
+            <li>
+              <span>{href ? <a href={href}>{pub.title}</a> : pub.title}</span>
+              <span class="muted ui">{pub.authors.replace(/\.$/, '')}. {pub.venue}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+
+  <section class="wrap block" aria-labelledby="skills-h">
+    <h2 id="skills-h">Tools</h2>
+    <dl class="rows ui">
+      {skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="wrap block" aria-labelledby="other-h">
+    <h2 id="other-h">Other work</h2>
+    <ul class="rows ui">
+      {minor.map((p) => <li><a href={url(`projects/${p.id}/`)}>{p.data.title}</a><span class="muted">{p.data.context}, {p.data.period}</span></li>)}
+      {otherWork.map((w) => <li><span>{w.title}</span><span class="muted">{w.meta}</span></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s7);
+    align-items: center; padding-top: var(--s7); padding-bottom: var(--s6);
+  }
+  h1 { margin-bottom: var(--s5); max-width: 12ch; }
+  .headline { font-size: var(--fs-lead); line-height: 1.4; max-width: 34ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+  .block { margin-top: var(--s8); }
+  .block h2 { margin-bottom: var(--s5); }
+  .list { list-style: none; padding: 0; margin: 0; border-bottom: var(--line); }
+
+  .rows { list-style: none; padding: 0; margin: 0; max-width: 56rem; }
+  .rows li, .rows > div {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s5);
+    padding: var(--s3) 0; border-top: var(--line); font-size: 0.9375rem;
+  }
+  dl.rows > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  dl.rows dt { font-weight: 550; }
+  dl.rows dd { margin: 0; color: var(--steel); }
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; gap: var(--s6); padding-top: var(--s5); }
+    .rows li, dl.rows > div { grid-template-columns: 1fr; gap: var(--s1); }
+  }
+</style>

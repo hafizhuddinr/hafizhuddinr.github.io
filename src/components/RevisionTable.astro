@@ -1,0 +1,28 @@
+---
+// Drawing revision block: real version history, newest last, current row marked.
+interface Rev { rev: string; date?: string; note: string }
+interface Props { revisions: Rev[] }
+const { revisions } = Astro.props;
+const last = revisions.length - 1;
+---
+<table class="rev ui">
+  <caption class="visually-hidden">Revision history</caption>
+  <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+  <tbody>
+    {revisions.map((r, i) => (
+      <tr class={i === last ? 'current' : ''} aria-current={i === last ? 'true' : undefined}>
+        <th scope="row">{r.rev}</th>
+        <td>{r.date ?? ''}</td>
+        <td>{r.note}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  .rev { width: 100%; border-collapse: collapse; border: var(--line-ink); background: var(--sheet); font-size: 0.9375rem; }
+  th, td { text-align: left; vertical-align: top; padding: var(--s2) var(--s3); border: var(--line); }
+  thead th { font-weight: 500; font-size: 0.75rem; color: var(--steel); border-bottom: var(--line-ink); }
+  tbody th { font-weight: 650; white-space: nowrap; width: 4.5rem; }
+  td:nth-child(2) { white-space: nowrap; width: 7.5rem; color: var(--steel); }
+  .current th { color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+</style>

@@ -1,0 +1,39 @@
+---
+// Drawing-sheet title block. The one recurring visual motif of the site:
+// a bordered grid of labelled fields, like the block in the corner of a fabrication drawing.
+interface Row { label: string; value: string }
+interface Props { rows: Row[]; heading?: string; cols?: 2 | 3 }
+const { rows, heading, cols = 2 } = Astro.props;
+---
+<dl class={`tb cols-${cols}`}>
+  {heading && <div class="cell head"><dt class="visually-hidden">Title</dt><dd>{heading}</dd></div>}
+  {rows.map((r) => (
+    <div class="cell">
+      <dt>{r.label}</dt>
+      <dd>{r.value}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .tb {
+    display: grid; margin: 0;
+    border: var(--line-ink); overflow: hidden;
+    background: var(--sheet);
+    font-family: var(--font-ui);
+  }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cell {
+    padding: var(--s2) var(--s3) var(--s3);
+    border-right: var(--line); border-bottom: var(--line);
+    margin-right: -1px; margin-bottom: -1px; /* hairlines collapse into the outer frame */
+  }
+  .cols-2 .cell:not(.head):last-child:nth-child(odd of .cell:not(.head)) { grid-column: 1 / -1; }
+  .head { grid-column: 1 / -1; border-bottom: var(--line-ink); padding: var(--s3); }
+  .head dd { font-size: var(--fs-h3); font-weight: 620; font-stretch: 82%; }
+  dt { font-size: 0.75rem; color: var(--steel); letter-spacing: 0.01em; }
+  dd { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.35; }
+  @media (max-width: 40rem) {
+    .cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,62 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/source-serif-4';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-ui);
+  font-stretch: 82%;
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); font-weight: 680; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+p { margin: 0 0 var(--s4); max-width: var(--measure); }
+
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--s5); }
+.ui { font-family: var(--font-ui); }
+.muted { color: var(--steel); }
+.skip { position: absolute; left: var(--s4); top: -3rem; z-index: 10; background: var(--sheet); border: var(--line-ink); padding: var(--s2) var(--s3); font-family: var(--font-ui); font-size: var(--fs-small); }
+.skip:focus { top: var(--s4); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Markdown body of a project page */
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: var(--fs-h3); margin: var(--s7) 0 var(--s3); }
+.prose h3 { font-size: var(--fs-body); margin: var(--s5) 0 var(--s2); }
+.prose ul, .prose ol { padding-left: 1.2em; margin: 0 0 var(--s4); }
+.prose li { margin-bottom: var(--s2); }
+.prose li::marker { color: var(--steel); }
+.prose strong { font-weight: 650; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+.button {
+  display: inline-block; font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 550;
+  padding: var(--s2) var(--s4); border: var(--line-ink); color: var(--ink); text-decoration: none; background: var(--sheet);
+}
+.button.primary { background: var(--ink); color: var(--sheet); }
+.button:hover { text-decoration: none; border-color: var(--accent); }
+.button.primary:hover { background: var(--accent); }

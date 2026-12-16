@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/util';
+---
+<Base title="Page not found">
+  <section class="wrap" style="padding: 6rem 0 2rem;">
+    <h1>Page not found</h1>
+    <p>This address does not exist. Go back to <a href={url()}>the work list</a>.</p>
+  </section>
+</Base>

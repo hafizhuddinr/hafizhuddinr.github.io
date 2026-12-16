@@ -1,0 +1,33 @@
+---
+// Shows an image if `src` exists; otherwise a drawing-style empty frame
+// that says which photo or render belongs here.
+import { url } from '../data/util';
+interface Props { src?: string; alt?: string; caption?: string; hint?: string; ratio?: string }
+const { src, alt = '', caption, hint = 'Photo or render to add', ratio = '4 / 3' } = Astro.props;
+---
+<figure class="fig" style={`--ratio:${ratio}`}>
+  {src ? (
+    <img src={url(src)} alt={alt} loading="lazy" />
+  ) : (
+    <div class="empty" role="img" aria-label={`Placeholder: ${hint}`}>
+      <svg viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="50" y1="4" x2="50" y2="71" />
+        <line x1="4" y1="37.5" x2="96" y2="37.5" />
+      </svg>
+      <span class="ui">{hint}</span>
+    </div>
+  )}
+  {caption && <figcaption class="ui">{caption}</figcaption>}
+</figure>
+<style>
+  .fig { margin: 0; }
+  img, .empty { width: 100%; aspect-ratio: var(--ratio); object-fit: cover; background: var(--sheet); border: var(--line); }
+  .empty { position: relative; display: grid; place-items: center; }
+  .empty svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .empty line { stroke: var(--rule); stroke-width: 0.35; stroke-dasharray: 3 1 0.6 1; vector-effect: non-scaling-stroke; }
+  .empty span {
+    position: relative; max-width: 80%; text-align: center;
+    font-size: var(--fs-small); color: var(--steel); background: var(--sheet); padding: var(--s1) var(--s2);
+  }
+  figcaption { font-size: var(--fs-small); color: var(--steel); margin-top: var(--s2); }
+</style>

@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer id="contact" class="wrap"><div class="site-footer">
+  <h2>Contact</h2>
+  <p class="lead">Hiring for robotics, mechatronics or hardware R&amp;D? Email me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <ul class="ui links">
+    {site.links.map((l) => <li><a href={l.href} rel="me">{l.label}</a></li>)}
+  </ul>
+  <p class="ui muted small">© {year} {site.name}</p>
+</div></footer>
+<style>
+  .site-footer { margin-top: var(--s9); padding-top: var(--s6); padding-bottom: var(--s7); border-top: var(--line-ink); }
+  .lead { font-size: var(--fs-lead); margin-top: var(--s4); }
+  .links { list-style: none; padding: 0; margin: 0 0 var(--s6); display: flex; gap: var(--s5); font-size: var(--fs-small); }
+  .small { font-size: var(--fs-small); }
+</style>

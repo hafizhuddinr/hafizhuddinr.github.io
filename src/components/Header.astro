@@ -1,0 +1,22 @@
+---
+import { site } from '../data/site';
+import { url, cvHref } from '../data/util';
+---
+<header class="wrap site-header ui">
+  <a class="home" href={url()}>{site.shortName}</a>
+  <nav aria-label="Main">
+    <a href={url('#work')}>Work</a>
+    {cvHref && <a href={cvHref}>CV (PDF)</a>}
+    <a href={url('#contact')}>Contact</a>
+  </nav>
+</header>
+<style>
+  .site-header {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4);
+    padding-top: var(--s5); padding-bottom: var(--s5);
+  }
+  .home { color: var(--ink); text-decoration: none; font-weight: 650; font-stretch: 82%; font-size: 1.0625rem; }
+  nav { display: flex; gap: var(--s5); font-size: var(--fs-small); }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+</style>

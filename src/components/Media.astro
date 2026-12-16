@@ -1,0 +1,22 @@
+---
+// Image, silent looping video, or placeholder. Video pauses for people who prefer reduced motion.
+import Figure from './Figure.astro';
+import { url } from '../data/util';
+interface Props { src?: string; poster?: string; alt?: string; hint?: string; ratio?: string }
+const { src, poster, alt = '', hint, ratio = '4 / 3' } = Astro.props;
+const isVideo = !!src && /\.(mp4|webm)$/i.test(src);
+---
+{isVideo ? (
+  <video class="media" style={`aspect-ratio:${ratio}`} src={url(src)} poster={poster ? url(poster) : undefined}
+    autoplay muted loop playsinline aria-label={alt} data-motion></video>
+) : (
+  <Figure src={src || undefined} alt={alt} hint={hint} ratio={ratio} />
+)}
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video[data-motion]').forEach((v) => { v.pause(); v.controls = true; });
+  }
+</script>
+<style>
+  .media { width: 100%; object-fit: cover; display: block; background: var(--sheet); border: var(--line); }
+</style>

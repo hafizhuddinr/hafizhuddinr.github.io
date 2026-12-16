@@ -1,0 +1,18 @@
+import { getCollection } from 'astro:content';
+
+/** Prefix a path with the site base (needed on GitHub Pages project sites). */
+export const url = (path = '') =>
+  (import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path.replace(/^\//, '')).replace(/\/+$/, '') || '/';
+
+/** Drafts are visible in `npm run dev` (or with SHOW_DRAFTS=1), hidden in production builds. */
+export const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+
+export async function getProjects() {
+  const all = await getCollection('projects', (p) => showDrafts || p.data.publish === 'public');
+  return all.sort((a, b) => a.data.order - b.data.order);
+}
+
+import { existsSync } from 'node:fs';
+import { site } from './site';
+/** CV link only if the PDF is actually in /public. */
+export const cvHref = site.cv && existsSync(`public/${site.cv}`) ? url(site.cv) : '';
