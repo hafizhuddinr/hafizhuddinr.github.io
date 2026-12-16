@@ -15,13 +15,13 @@ coverHint: Group photo of the vehicles, or the team at a competition
 figures:
   - { value: "About 25", label: "Members led as president" }
 competitions:
-  - { event: "Singapore AUV Challenge (SAUVC)", year: "2022", result: "Finalist" }
+  - { event: "Singapore AUV Challenge (SAUVC)", year: "2022", category: "AUV", result: "Finalist" }
   - { event: "KKCTBN", year: "2022", category: "Autonomous semi-submarine drone", result: "2nd" }
-  - { event: "Smartphone Control Boat Competition, UTM Malaysia", year: "2022", result: "1st" }
+  - { event: "Smartphone Control Boat Competition, UTM Malaysia", year: "2022", category: "Remote-controlled surface vessel", result: "1st" }
   - { event: "KKCTBN", year: "2023", category: "Autonomous surface vehicle", result: "4th" }
-  - { event: "Indonesian Underwater Robot Contest (KRBAI)", year: "2023", result: "2nd regional, national finalist" }
-  - { event: "Indonesian Underwater Robot Contest (KRBAI)", year: "2024", result: "TODO" }
-  - { event: "Singapore AUV Challenge (SAUVC)", year: "2024", result: "TODO" }
+  - { event: "Indonesian Underwater Robot Contest (KRBAI)", year: "2023", category: "AUV", result: "2nd regional, national finalist" }
+  - { event: "Indonesian Underwater Robot Contest (KRBAI)", year: "2024", category: "AUV", result: "TODO" }
+  - { event: "Singapore AUV Challenge (SAUVC)", year: "2024", category: "AUV", result: "TODO" }
   - { event: "Technogine", year: "", category: "ROV", result: "3rd" }
 todo:
   - Map every competition to the vehicle that was entered, then add one page per vehicle (copy amv-makara-perry.md)

@@ -12,7 +12,7 @@ status: Competed
 tools: []
 coverHint: Makara Pumpkin out of the water, side view
 competitions:
-  - { event: "Singapore AUV Challenge (SAUVC)", year: "2022", result: "Finalist" }
+  - { event: "Singapore AUV Challenge (SAUVC)", year: "2022", category: "AUV", result: "Finalist" }
 todo:
   - "frame, thruster layout, enclosures, sensors, computer."
   - Fill role and specs (frame, thrusters, enclosures, sensors, computer)

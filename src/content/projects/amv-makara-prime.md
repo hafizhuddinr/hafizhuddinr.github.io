@@ -12,8 +12,8 @@ status: Competed
 tools: []
 coverHint: Makara Prime out of the water, three-quarter view showing the frame
 competitions:
-  - { event: "Singapore AUV Challenge (SAUVC)", year: "2024", result: "TODO" }
-  - { event: "Indonesian Underwater Robot Contest (KRBAI), Kontes Robot Indonesia", year: "2024", result: "TODO" }
+  - { event: "Singapore AUV Challenge (SAUVC)", year: "2024", category: "AUV", result: "TODO" }
+  - { event: "Indonesian Underwater Robot Contest (KRBAI), Kontes Robot Indonesia", year: "2024", category: "AUV", result: "TODO" }
 todo:
   - "frame material, thruster layout, enclosures, sensors, computer."
   - Fill role, results (SAUVC 2024, KRBAI 2024), specs (thrusters, enclosure, sensors, computer)
