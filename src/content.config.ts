@@ -12,7 +12,9 @@ const projects = defineCollection({
     order: z.number(),                   // lower = higher on the home page
     publish: z.enum(['draft', 'public']).default('draft'),
     featured: z.boolean().default(true), // false = goes to "Other work"
-    parent: z.string().optional(),       // id of a parent project (e.g. amv-ui): shown on the parent page, not on home
+    parent: z.string().optional(),
+    highlight: z.boolean().default(false), // shown on /brief (pick about 3)
+    brief: z.string().optional(),          // one line for /brief: what it is plus the strongest result       // id of a parent project (e.g. amv-ui): shown on the parent page, not on home
 
     // Title block
     context: z.string(),                 // lab / company / team

@@ -3,7 +3,9 @@ title: Underwater and surface robots for student competition
 short: AMV UI
 summary: Four years of AUV, ROV and autonomous boat builds with the Universitas Indonesia team, from team member to lead designer and president.
 order: 4
-publish: draft
+publish: public
+highlight: true
+brief: "Lead designer of competition AUVs and ROVs, then team president. 2nd at the 2022 national unmanned boat contest, SAUVC 2022 finalist."
 context: Autonomous Marine Vehicle UI (AMV UI), Universitas Indonesia
 role: Lead designer of the AUV and ROV; team president 2023 to 2024
 period: 2022 to 2024

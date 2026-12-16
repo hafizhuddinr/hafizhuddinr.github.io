@@ -1,6 +1,6 @@
 ---
 import Figure from './Figure.astro';
-import { url, showDrafts } from '../data/util';
+import { url, showDrafts, shown } from '../data/util';
 import type { CollectionEntry } from 'astro:content';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
@@ -12,8 +12,8 @@ const hasMedia = !!d.cover || showDrafts;
     {hasMedia && <div class="media"><Figure src={d.cover} alt={d.coverAlt} hint={d.coverHint} ratio="3 / 2" /></div>}
     <div class="text">
       <h3>{d.title}{d.publish === 'draft' && <span class="draft ui">draft</span>}</h3>
-      <p>{d.summary}</p>
-      <p class="meta ui">{d.role}<br />{d.context}, {d.period}</p>
+      {shown(d.summary) && <p>{d.summary}</p>}
+      <p class="meta ui">{shown(d.role) && <>{d.role}<br /></>}{d.context}, {d.period}</p>
     </div>
   </a>
 </li>

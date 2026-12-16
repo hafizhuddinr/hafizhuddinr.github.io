@@ -4,7 +4,7 @@ short: ChromaSense
 summary: A camera-based fingertip sensor that sees contact shape and slip, with a pattern design method that cuts false depth and jitter.
 order: 10
 featured: false
-publish: draft
+publish: public
 context: RMML, NTU (paper with Nabila Keishafa Luthfiah, first author)
 role: Second author. Pattern study fixes, data validation, live pipeline on Jetson
 period: 2025 to 2026

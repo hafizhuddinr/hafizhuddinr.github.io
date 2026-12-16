@@ -3,7 +3,7 @@
 // usedIn: project ids (file names in src/content/projects) or a free-text place for things without a page.
 
 export const skillsPage = {
-  publish: 'draft' as 'draft' | 'public', // 'public' adds the page to the live site and the nav
+  publish: 'public' as 'draft' | 'public', // 'public' adds the page to the live site and the nav
 };
 
 export const rubric = [

@@ -4,8 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string }
-const { title, description = site.headline } = Astro.props;
+interface Props { title?: string; description?: string; footer?: boolean }
+const { title, description = site.headline, footer = true } = Astro.props;
 const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name}, robotics hardware engineer`;
 ---
 <!doctype html>
@@ -23,6 +23,6 @@ const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name}, roboti
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
-    <Footer />
+    {footer && <Footer />}
   </body>
 </html>

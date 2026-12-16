@@ -22,3 +22,6 @@ import { existsSync } from 'node:fs';
 import { site } from './site';
 /** CV link only if the PDF is actually in /public. */
 export const cvHref = site.cv && existsSync(`public/${site.cv}`) ? url(site.cv) : '';
+
+/** Text still marked TODO is not shown on the site. */
+export const shown = (v?: string) => (v && !/^\s*TODO/i.test(v) ? v : '');

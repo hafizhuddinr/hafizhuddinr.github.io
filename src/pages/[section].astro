@@ -71,6 +71,7 @@ const detail = Object.fromEntries(skills.map((s) => [s.id, {
   used: s.usedIn.map((u) => (byId.has(u) ? { label: label(u), href: url(`projects/${u}/`) } : { label: u, href: '' })),
 }]));
 const rated = skills.filter((s) => s.level != null).length;
+const anyRated = rated > 0;
 ---
 <Base title="Skills" description={`Skills of ${site.name}, each linked to the projects where it was used.`}>
   <section class="wrap head">
@@ -80,11 +81,11 @@ const rated = skills.filter((s) => s.level != null).length;
     {skillsPage.publish === 'draft' && <p class="ui draft">Draft page: not on the live site. {rated} of {skills.length} skills rated.</p>}
   </section>
 
-  <section class="wrap" aria-label="What the levels mean">
+  {anyRated && <section class="wrap" aria-label="What the levels mean">
     <ol class="rubric ui">
       {rubric.map((r) => <li><span class="lv">Level {r.level}, {r.name}</span><span>{r.text}</span></li>)}
     </ol>
-  </section>
+  </section>}
 
   <section class="wrap controls ui" aria-label="View and filter">
     <div class="group" role="group" aria-label="View">
@@ -102,13 +103,13 @@ const rated = skills.filter((s) => s.level != null).length;
       <div class="disc">
         <h2>{d.name}</h2>
         <p class="muted ui small">{d.text}</p>
-        <ul class="rows ui">
+        <ul class={`rows ui${anyRated ? '' : ' no-levels'}`}>
           {tops(d.id).flatMap((t) => [t, ...childrenOf(t.id)]).map((s) => (
             <li id={`skill-${s.id}`} class={s.parent ? 'child' : ''} data-projects={projAttr(s)}>
               <span class="name">{s.name}</span>
-              <span class="meter" aria-label={s.level ? `Level ${s.level} of 5` : 'Not rated yet'}>
+              {anyRated && <span class="meter" aria-label={s.level ? `Level ${s.level} of 5` : 'Not rated yet'}>
                 {s.level == null ? <em>not rated</em> : [1, 2, 3, 4, 5].map((i) => <i class={i <= s.level! ? 'f' : i - 0.5 === s.level ? 'h' : ''}></i>)}
-              </span>
+              </span>}
               <span class="used">
                 {s.usedIn.length === 0 ? <span class="muted">no project yet</span> :
                   s.usedIn.map((u, i) => <>{i > 0 && ', '}{byId.has(u) ? <a href={url(`projects/${u}/`)}>{label(u)}</a> : <span class="muted">{u}</span>}</>)}
@@ -166,9 +167,9 @@ const rated = skills.filter((s) => s.level != null).length;
   const show = (g) => {
     qsa('.node').forEach((n) => n.classList.toggle('active', n === g));
     const d = detail[g.dataset.id];
-    const lv = d.level == null ? 'Not rated yet' : `Level ${d.level} of 5, ${d.levelName}`;
+    const lv = d.level == null ? '' : `Level ${d.level} of 5, ${d.levelName}`;
     const used = d.used.length ? d.used.map((u) => (u.href ? `<a href="${u.href}">${u.label}</a>` : u.label)).join(', ') : 'No project yet';
-    panel.innerHTML = `<p class="muted small">${d.discipline}</p><h3>${d.name}</h3><p>${lv}</p><p class="muted small">Used in</p><p>${used}</p>`;
+    panel.innerHTML = `<p class="muted small">${d.discipline}</p><h3>${d.name}</h3>${lv ? `<p>${lv}</p>` : ''}<p class="muted small">Used in</p><p>${used}</p>`;
   };
   qsa('.node').forEach((g) => {
     g.addEventListener('click', () => show(g));
@@ -210,6 +211,7 @@ const rated = skills.filter((s) => s.level != null).length;
     display: grid; grid-template-columns: minmax(0, 4fr) 7.5rem minmax(0, 5fr); gap: var(--s4); align-items: baseline;
     padding: var(--s2) 0; border-top: var(--line); font-size: 0.9375rem; transition: opacity .15s;
   }
+  .rows.no-levels li { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
   .rows li.child .name { padding-left: var(--s5); color: var(--steel); }
   .meter { display: inline-flex; gap: 3px; }
   .meter i { width: 16px; height: 7px; border: 1px solid var(--ink); display: inline-block; }

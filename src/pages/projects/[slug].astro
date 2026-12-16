@@ -5,8 +5,9 @@ import Figure from '../../components/Figure.astro';
 import RevisionTable from '../../components/RevisionTable.astro';
 import CompetitionTable from '../../components/CompetitionTable.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
+import { skills, skillsPage } from '../../data/skills';
 import { render } from 'astro:content';
-import { getAllProjects, url } from '../../data/util';
+import { getAllProjects, url, shown } from '../../data/util';
 
 export async function getStaticPaths() {
   const all = await getAllProjects();
@@ -29,22 +30,23 @@ export async function getStaticPaths() {
 const { project, next, parent, children } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const used = skills.filter((s) => s.usedIn.includes(project.id));
 const rows = [
   { label: 'Context', value: d.context },
-  { label: 'My role', value: d.role },
+  { label: 'My role', value: shown(d.role) },
   { label: 'Period', value: d.period },
   { label: 'Status', value: d.status },
   ...(d.tools.length ? [{ label: 'Tools and parts', value: d.tools.join(', ') }] : []),
-];
+].filter((r) => r.value);
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={shown(d.summary) || d.title}>
   <article class="wrap">
     <p class="back ui">
       {parent ? <>Part of <a href={url(`projects/${parent.id}/`)}>{parent.data.title}</a></> : <a href={url('#work')}>All work</a>}
     </p>
     <header class="head">
       <h1>{d.title}</h1>
-      <p class="lead">{d.summary}</p>
+      {shown(d.summary) && <p class="lead">{d.summary}</p>}
       {d.publish === 'draft' && <p class="ui draft">Draft: hidden on the live site until set to public.</p>}
     </header>
 
@@ -59,6 +61,13 @@ const rows = [
     </div>
 
     <div class="prose"><Content /></div>
+
+    {used.length > 0 && skillsPage.publish === 'public' && (
+      <section class="section">
+        <h2>Skills used</h2>
+        <ul class="skills ui">{used.map((s) => <li><a href={url(`skills/#skill-${s.id}`)}>{s.name}</a></li>)}</ul>
+      </section>
+    )}
 
     {d.competitions.length > 0 && (
       <section class="section">
@@ -114,6 +123,9 @@ const rows = [
   .video iframe { width: 100%; height: 100%; border: 0; }
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--s5); }
   .children { list-style: none; padding: 0; margin: 0; border-bottom: var(--line); }
+  .skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2); max-width: 48rem; }
+  .skills a { display: inline-block; font-size: 0.875rem; padding: 3px 10px; border: var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; }
+  .skills a:hover { border-color: var(--accent); color: var(--accent); }
   .next { margin-top: var(--s8); padding-top: var(--s4); border-top: var(--line); }
   @media (max-width: 52rem) { .top { grid-template-columns: 1fr; } }
 </style>

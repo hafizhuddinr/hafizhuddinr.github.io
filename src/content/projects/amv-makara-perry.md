@@ -4,7 +4,7 @@ short: Makara Perry
 summary: A five-degree-of-freedom underwater vehicle with onboard vision that took 2nd place at the 2022 national unmanned boat contest.
 order: 1
 parent: amv-ui
-publish: draft
+publish: public
 context: AMV UI, Universitas Indonesia (18-member team)
 role: TODO, my role on this vehicle
 period: Sep to Nov 2022
@@ -14,6 +14,7 @@ coverHint: Makara Perry out of the water, side view
 competitions:
   - { event: "KKCTBN (National Unmanned Fast Boat Contest)", year: "2022", category: "Autonomous semi-submarine drone, performance and prototype", result: "2nd" }
 todo:
+  - "frame, thrusters, waterproofing, wiring? Describe one design decision in detail."
   - Fill my role (which parts I designed or built)
   - Add dimensions, mass, battery, max depth if known
   - Sources so far - eng.ui.ac.id news article (28 Nov 2022), ui.info_ Instagram post (25 Nov 2022)
@@ -27,7 +28,3 @@ Makara Perry was the team’s entry in the autonomous semi-submarine drone categ
 - **Motion:** five degrees of freedom. Four vertical thrusters control heave and roll; thrusters and rudders control surge and yaw.
 - **Housing:** two waterproof acrylic enclosures, one of them dedicated to the electronics.
 - **Sensing and computing:** a depth sensor, a Razer Kiyo X camera for computer vision, and an Nvidia Jetson Xavier NX running image processing, object recognition and data aggregation.
-
-## My part
-
-<!-- TODO: frame, thrusters, waterproofing, wiring? Describe one design decision in detail. -->

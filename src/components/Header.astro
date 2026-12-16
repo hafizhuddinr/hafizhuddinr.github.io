@@ -1,11 +1,13 @@
 ---
 import { site } from '../data/site';
 import { url, cvHref } from '../data/util';
+import { skillsPage } from '../data/skills';
 ---
 <header class="wrap site-header ui">
   <a class="home" href={url()}>{site.shortName}</a>
   <nav aria-label="Main">
     <a href={url('#work')}>Work</a>
+    {skillsPage.publish === 'public' && <a href={url('skills/')}>Skills</a>}
     {cvHref && <a href={cvHref}>CV (PDF)</a>}
     <a href={url('#contact')}>Contact</a>
   </nav>

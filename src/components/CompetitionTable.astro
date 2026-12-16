@@ -1,4 +1,5 @@
 ---
+import { shown } from '../data/util';
 interface Comp { event: string; year: string; category?: string; result: string }
 interface Props { competitions: Comp[] }
 const { competitions } = Astro.props;
@@ -8,7 +9,7 @@ const { competitions } = Astro.props;
   <thead><tr><th scope="col">Competition</th><th scope="col">Year</th><th scope="col">Category</th><th scope="col">Result</th></tr></thead>
   <tbody>
     {competitions.map((c) => (
-      <tr><th scope="row">{c.event}</th><td>{c.year}</td><td>{c.category ?? ''}</td><td class="res">{c.result}</td></tr>
+      <tr><th scope="row">{c.event}</th><td>{c.year}</td><td>{c.category ?? ''}</td><td class="res">{shown(c.result) || '–'}</td></tr>
     ))}
   </tbody>
 </table>
