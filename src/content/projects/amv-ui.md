@@ -18,10 +18,11 @@ competitions:
   - { event: "KKCTBN", year: "2023", category: "Autonomous surface vehicle", result: "4th" }
   - { event: "Indonesian Underwater Robot Contest (KRBAI)", year: "2023", result: "2nd regional, national finalist" }
   - { event: "Indonesian Underwater Robot Contest (KRBAI)", year: "2024", result: "TODO" }
+  - { event: "Singapore AUV Challenge (SAUVC)", year: "2024", result: "TODO" }
   - { event: "Technogine", year: "", category: "ROV", result: "3rd" }
 todo:
   - Map every competition to the vehicle that was entered, then add one page per vehicle (copy amv-makara-perry.md)
-  - Fill the Technogine year and the KRBAI 2024 result
+  - Fill the Technogine year and the KRBAI 2024 and SAUVC 2024 results
   - Recover CAD and photos from the old laptop in Indonesia
 ---
 

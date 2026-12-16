@@ -1,5 +1,5 @@
 ---
-title: Makara Prime, underwater robot for KRBAI 2024
+title: Makara Prime, autonomous underwater vehicle
 summary: TODO, one sentence on what Makara Prime does and what was new in it.
 order: 2
 parent: amv-ui
@@ -11,16 +11,17 @@ status: Competed
 tools: []
 coverHint: Makara Prime out of the water, three-quarter view showing the frame
 competitions:
+  - { event: "Singapore AUV Challenge (SAUVC)", year: "2024", result: "TODO" }
   - { event: "Indonesian Underwater Robot Contest (KRBAI), Kontes Robot Indonesia", year: "2024", result: "TODO" }
 todo:
-  - Fill role, result, specs (thrusters, enclosure, sensors, computer)
+  - Fill role, results (SAUVC 2024, KRBAI 2024), specs (thrusters, enclosure, sensors, computer)
   - Was this the AUV I lead-designed? Is it a later version of an earlier vehicle?
   - Source so far - kemahasiswaan.ui Instagram post (30 Jun 2024)
 ---
 
 ## The vehicle
 
-Makara Prime was the single prototype AMV UI sent to the underwater robot division of Kontes Robot Indonesia (KRBAI) 2024. It uses an open frame with a separate top enclosure.
+Makara Prime was the team’s vehicle for the Singapore AUV Challenge 2024 and the single prototype AMV UI sent to the underwater robot division of Kontes Robot Indonesia (KRBAI) 2024. It uses an open frame with a separate top enclosure.
 
 <!-- TODO: frame material, thruster layout, enclosures, sensors, computer. -->
 
