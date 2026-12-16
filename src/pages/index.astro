@@ -22,6 +22,8 @@ const heroMedia = !!site.hero.src || showDrafts;
       <p class="actions">
         <a class="button primary" href={`mailto:${site.email}`}>Email me</a>
         {cvHref && <a class="button" href={cvHref}>Download CV</a>}
+        <a class="button" href={url('brief/')}>One-page brief</a>
+        <a class="button" href={url('skills/')}>Skills</a>
       </p>
     </div>
     {heroMedia && (
