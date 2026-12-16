@@ -1,5 +1,6 @@
 ---
 title: Autonomous wall-outlet charging for a farm robot
+short: UGV charging
 summary: The robot’s own arm picks up a plug module, finds the outlet with layered visual markers and plugs itself in behind an electrical safety interlock.
 order: 2
 publish: draft

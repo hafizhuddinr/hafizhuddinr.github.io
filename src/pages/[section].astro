@@ -1,0 +1,249 @@
+---
+// Skills page. Built only while drafting (npm run dev / SHOW_DRAFTS=1) until skillsPage.publish is 'public'.
+import Base from '../layouts/Base.astro';
+import { skills, disciplines, rubric, skillsPage, type Skill } from '../data/skills';
+import { getAllProjects, url, showDrafts } from '../data/util';
+import { site } from '../data/site';
+
+export async function getStaticPaths() {
+  return showDrafts || skillsPage.publish === 'public' ? [{ params: { section: 'skills' } }] : [];
+}
+
+const projects = await getAllProjects();
+const byId = new Map(projects.map((p) => [p.id, p]));
+const usedProjects = projects.filter((p) => skills.some((s) => s.usedIn.includes(p.id)));
+const label = (id: string) => byId.get(id)?.data.short ?? byId.get(id)?.data.title ?? id;
+const childrenOf = (id: string) => skills.filter((s) => s.parent === id);
+const tops = (d: string) => skills.filter((s) => s.discipline === d && !s.parent);
+const disciplineName = Object.fromEntries(disciplines.map((d) => [d.id, d.name]));
+
+// ---------- Radial map layout, computed at build time ----------
+const R = { disc: 95, top: 205, leaf: 305 };
+const leaves: { skill: Skill; disc: string }[] = [];
+const gap = 1.6; // empty slots between disciplines
+let slots = 0;
+for (const d of disciplines) {
+  for (const t of tops(d.id)) {
+    const kids = childrenOf(t.id);
+    (kids.length ? kids : [t]).forEach((k) => { leaves.push({ skill: k, disc: d.id }); slots++; });
+  }
+  slots += gap;
+}
+const step = (2 * Math.PI) / slots;
+const angle = new Map<string, number>();
+let cursor = 0;
+for (const d of disciplines) {
+  const start = cursor;
+  for (const t of tops(d.id)) {
+    const kids = childrenOf(t.id);
+    if (kids.length) {
+      kids.forEach((k) => { angle.set(k.id, cursor * step); cursor++; });
+      angle.set(t.id, kids.reduce((a, k) => a + angle.get(k.id)!, 0) / kids.length);
+    } else { angle.set(t.id, cursor * step); cursor++; }
+  }
+  angle.set('d:' + d.id, ((start + cursor - 1) / 2) * step);
+  cursor += gap;
+}
+const pol = (a: number, r: number) => [r * Math.cos(a - Math.PI / 2), r * Math.sin(a - Math.PI / 2)] as const;
+const nodeR = (s: Skill) => (s.level == null ? 4.5 : 3 + s.level * 1.4);
+const mapNodes = skills.map((s) => {
+  const r = s.parent ? R.leaf : R.top;
+  const a = angle.get(s.id)!;
+  const [x, y] = pol(a, r);
+  const parentKey = s.parent ?? 'd:' + s.discipline;
+  const pr = s.parent ? R.top : R.disc;
+  const [px, py] = pol(angle.get(parentKey)!, pr);
+  const deg = (a * 180) / Math.PI - 90;
+  const flip = deg > 90 && deg < 270;
+  const isLeaf = !!s.parent || childrenOf(s.id).length === 0;
+  return { s, x, y, px, py, deg: flip ? deg + 180 : deg, flip, isLeaf };
+});
+const discNodes = disciplines.map((d) => {
+  const [x, y] = pol(angle.get('d:' + d.id)!, R.disc);
+  return { d, x, y };
+});
+const projAttr = (s: Skill) => s.usedIn.filter((u) => byId.has(u)).join(' ');
+const detail = Object.fromEntries(skills.map((s) => [s.id, {
+  name: s.name,
+  discipline: disciplineName[s.discipline],
+  level: s.level,
+  levelName: s.level ? rubric[Math.floor(s.level) - 1]?.name : null,
+  used: s.usedIn.map((u) => (byId.has(u) ? { label: label(u), href: url(`projects/${u}/`) } : { label: u, href: '' })),
+}]));
+const rated = skills.filter((s) => s.level != null).length;
+---
+<Base title="Skills" description={`Skills of ${site.name}, each linked to the projects where it was used.`}>
+  <section class="wrap head">
+    <p class="ui back"><a href={url()}>Home</a></p>
+    <h1>Skills</h1>
+    <p class="lead">Every skill links to the projects where I used it. Pick a project to see what it took.</p>
+    {skillsPage.publish === 'draft' && <p class="ui draft">Draft page: not on the live site. {rated} of {skills.length} skills rated.</p>}
+  </section>
+
+  <section class="wrap" aria-label="What the levels mean">
+    <ol class="rubric ui">
+      {rubric.map((r) => <li><span class="lv">Level {r.level}, {r.name}</span><span>{r.text}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap controls ui" aria-label="View and filter">
+    <div class="group" role="group" aria-label="View">
+      <button class="chip on" data-view="list" aria-pressed="true">List</button>
+      <button class="chip" data-view="map" aria-pressed="false">Map</button>
+    </div>
+    <div class="group" role="group" aria-label="Filter by project">
+      <button class="chip on" data-filter="" aria-pressed="true">All projects</button>
+      {usedProjects.map((p) => <button class="chip" data-filter={p.id} aria-pressed="false">{label(p.id)}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap view" data-panel="list">
+    {disciplines.map((d) => (
+      <div class="disc">
+        <h2>{d.name}</h2>
+        <p class="muted ui small">{d.text}</p>
+        <ul class="rows ui">
+          {tops(d.id).flatMap((t) => [t, ...childrenOf(t.id)]).map((s) => (
+            <li id={`skill-${s.id}`} class={s.parent ? 'child' : ''} data-projects={projAttr(s)}>
+              <span class="name">{s.name}</span>
+              <span class="meter" aria-label={s.level ? `Level ${s.level} of 5` : 'Not rated yet'}>
+                {s.level == null ? <em>not rated</em> : [1, 2, 3, 4, 5].map((i) => <i class={i <= s.level! ? 'f' : i - 0.5 === s.level ? 'h' : ''}></i>)}
+              </span>
+              <span class="used">
+                {s.usedIn.length === 0 ? <span class="muted">no project yet</span> :
+                  s.usedIn.map((u, i) => <>{i > 0 && ', '}{byId.has(u) ? <a href={url(`projects/${u}/`)}>{label(u)}</a> : <span class="muted">{u}</span>}</>)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap view" data-panel="map" hidden>
+    <div class="map-wrap">
+      <svg class="map ui" viewBox="-470 -470 940 940" role="img" aria-label="Radial map of skills by discipline">
+        {discNodes.map(({ x, y }) => <line class="edge" x1="0" y1="0" x2={x} y2={y} />)}
+        {mapNodes.map((n) => <line class="edge" x1={n.px} y1={n.py} x2={n.x} y2={n.y} data-projects={projAttr(n.s)} />)}
+        {discNodes.map(({ d, x, y }) => (
+          <g class="disc-node">
+            <rect x={x - 6} y={y - 6} width="12" height="12" />
+            <text x={x} y={y - 12} text-anchor="middle">{d.name}</text>
+          </g>
+        ))}
+        <circle class="center" r="22" />
+        <text class="center-t" text-anchor="middle" dy="5">HR</text>
+        {mapNodes.map((n) => (
+          <g class="node" data-id={n.s.id} data-projects={projAttr(n.s)} tabindex="0" role="button" aria-label={n.s.name}>
+            <circle cx={n.x} cy={n.y} r={nodeR(n.s)} class={n.s.level == null ? 'unrated' : ''} />
+            <text transform={`translate(${n.x} ${n.y}) rotate(${n.deg})`} x={n.flip ? -10 : 10} dy="3.5"
+              text-anchor={n.flip ? 'end' : 'start'} class={n.isLeaf ? '' : 'mid'}>{n.s.name}</text>
+          </g>
+        ))}
+      </svg>
+      <aside class="detail ui" aria-live="polite">
+        <p class="muted">Select a skill on the map.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ detail, rubricNames: rubric.map((r) => r.name) }}>
+  const qsa = (s) => Array.from(document.querySelectorAll(s));
+  const press = (btns, on) => btns.forEach((b) => { b.classList.toggle('on', b === on); b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); });
+  const views = qsa('[data-view]');
+  views.forEach((b) => b.addEventListener('click', () => {
+    press(views, b);
+    qsa('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.view));
+  }));
+  const filters = qsa('[data-filter]');
+  filters.forEach((b) => b.addEventListener('click', () => {
+    press(filters, b);
+    const f = b.dataset.filter;
+    qsa('[data-projects]').forEach((el) => el.classList.toggle('dim', !!f && !el.dataset.projects.split(' ').includes(f)));
+  }));
+  const panel = document.querySelector('.detail');
+  const show = (g) => {
+    qsa('.node').forEach((n) => n.classList.toggle('active', n === g));
+    const d = detail[g.dataset.id];
+    const lv = d.level == null ? 'Not rated yet' : `Level ${d.level} of 5, ${d.levelName}`;
+    const used = d.used.length ? d.used.map((u) => (u.href ? `<a href="${u.href}">${u.label}</a>` : u.label)).join(', ') : 'No project yet';
+    panel.innerHTML = `<p class="muted small">${d.discipline}</p><h3>${d.name}</h3><p>${lv}</p><p class="muted small">Used in</p><p>${used}</p>`;
+  };
+  qsa('.node').forEach((g) => {
+    g.addEventListener('click', () => show(g));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(g); } });
+  });
+</script>
+
+<style>
+  .head { padding-top: var(--s5); }
+  .back { font-size: var(--fs-small); margin-bottom: var(--s5); }
+  h1 { margin-bottom: var(--s4); }
+  .lead { font-size: var(--fs-lead); max-width: 44ch; }
+  .draft { font-size: var(--fs-small); color: var(--steel); border-left: 3px solid var(--rule); padding-left: var(--s3); }
+  .small { font-size: var(--fs-small); }
+
+  .rubric {
+    list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    border: var(--line-ink); background: var(--sheet); font-size: 0.8125rem;
+  }
+  .rubric li { padding: var(--s2) var(--s3) var(--s3); border-right: var(--line); display: grid; gap: 2px; }
+  .rubric li:last-child { border-right: 0; }
+  .rubric .lv { font-weight: 600; }
+  .rubric span:last-child { color: var(--steel); line-height: 1.35; }
+
+  .controls { display: grid; gap: var(--s3); margin-top: var(--s6); }
+  .group { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .chip {
+    font: inherit; font-size: 0.8125rem; padding: 4px 10px; background: var(--sheet); color: var(--ink);
+    border: var(--line); cursor: pointer;
+  }
+  .chip.on { border: var(--line-ink); background: var(--ink); color: var(--sheet); }
+
+  .view { margin-top: var(--s6); }
+  .disc { margin-bottom: var(--s7); }
+  .disc h2 { font-size: var(--fs-h3); }
+  .disc > p { margin: var(--s1) 0 var(--s3); }
+  .rows { list-style: none; padding: 0; margin: 0; max-width: 60rem; }
+  .rows li {
+    display: grid; grid-template-columns: minmax(0, 4fr) 7.5rem minmax(0, 5fr); gap: var(--s4); align-items: baseline;
+    padding: var(--s2) 0; border-top: var(--line); font-size: 0.9375rem; transition: opacity .15s;
+  }
+  .rows li.child .name { padding-left: var(--s5); color: var(--steel); }
+  .meter { display: inline-flex; gap: 3px; }
+  .meter i { width: 16px; height: 7px; border: 1px solid var(--ink); display: inline-block; }
+  .meter i.f { background: var(--ink); }
+  .meter i.h { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+  .meter em { font-style: normal; font-size: 0.75rem; color: var(--steel); }
+  .used { font-size: 0.875rem; }
+  .dim { opacity: 0.18; }
+
+  .map-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--s5); align-items: start; }
+  .map { width: 100%; height: auto; background: var(--sheet); border: var(--line); font-size: 10.5px; }
+  .edge { stroke: var(--rule); stroke-width: 1; transition: opacity .15s; }
+  .disc-node rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+  .disc-node text { font-size: 13px; font-weight: 650; fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; }
+  .center { fill: var(--ink); }
+  .center-t { fill: var(--sheet); font-size: 13px; font-weight: 650; }
+  .node { cursor: pointer; transition: opacity .15s; }
+  .node circle { fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; }
+  .node circle.unrated { fill: var(--sheet); }
+  .node text { fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; }
+  .node text.mid { fill: var(--steel); }
+  .node:hover circle, .node:focus circle, .node.active circle { stroke: var(--accent); stroke-width: 2.5; }
+  .node.active text { fill: var(--accent); font-weight: 650; }
+  .node:focus { outline: none; }
+  .detail { border: var(--line-ink); background: var(--sheet); padding: var(--s3) var(--s4); font-size: 0.9375rem; position: sticky; top: var(--s4); }
+  .detail :global(h3) { margin: 2px 0 var(--s2); }
+  .detail :global(p) { margin: 0 0 var(--s2); }
+  .detail :global(.small) { font-size: 0.75rem; }
+
+  @media (max-width: 56rem) {
+    .rubric { grid-template-columns: 1fr; }
+    .rubric li { border-right: 0; border-bottom: var(--line); }
+    .rows li { grid-template-columns: minmax(0, 1fr) auto; }
+    .rows .used { grid-column: 1 / -1; }
+    .map-wrap { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 title: Makara Pumpkin, autonomous underwater vehicle
+short: Makara Pumpkin
 summary: TODO, one sentence on what Makara Pumpkin does and what was new in it.
 order: 0
 parent: amv-ui

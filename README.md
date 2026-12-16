@@ -16,6 +16,7 @@ SHOW_DRAFTS=1 npm run build   # production build including drafts (for review)
 | Name, headline, hero video, profile block, contact, CV, tools, publications, "Other work" | `src/data/site.ts` |
 | One project = one file | `src/content/projects/<slug>.md` |
 | Fields a project can have (schema) | `src/content.config.ts` |
+| Skills page (draft): skills, levels, rubric, where each was used | `src/data/skills.ts` (set `skillsPage.publish` to `'public'` to put it online) |
 | Colours, fonts, spacing | `src/styles/tokens.css` |
 | Building blocks | `src/components/` (TitleBlock, Figure, Media, RevisionTable, ProjectRow) |
 | Pages | `src/pages/` |

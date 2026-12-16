@@ -1,5 +1,6 @@
 ---
 title: GPS-denied drone for a tomato greenhouse
+short: Greenhouse drone
 summary: A scouting drone that flies inside a greenhouse with visual-inertial odometry to find ripe tomato clusters for a harvesting robot.
 order: 3
 publish: draft

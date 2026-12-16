@@ -7,6 +7,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    short: z.string().optional(),        // short name for chips and filters, e.g. "Delta gripper"
     summary: z.string(),                 // one sentence, shown in the work list
     order: z.number(),                   // lower = higher on the home page
     publish: z.enum(['draft', 'public']).default('draft'),

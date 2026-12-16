@@ -1,5 +1,6 @@
 ---
 title: Underwater and surface robots for student competition
+short: AMV UI
 summary: Four years of AUV, ROV and autonomous boat builds with the Universitas Indonesia team, from team member to lead designer and president.
 order: 4
 publish: draft

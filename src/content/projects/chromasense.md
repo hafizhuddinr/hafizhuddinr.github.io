@@ -1,5 +1,6 @@
 ---
 title: ChromaSense, a vision-based tactile sensor
+short: ChromaSense
 summary: A camera-based fingertip sensor that sees contact shape and slip, with a pattern design method that cuts false depth and jitter.
 order: 10
 featured: false

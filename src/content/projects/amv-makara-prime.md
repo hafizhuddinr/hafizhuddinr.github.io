@@ -1,5 +1,6 @@
 ---
 title: Makara Prime, autonomous underwater vehicle
+short: Makara Prime
 summary: TODO, one sentence on what Makara Prime does and what was new in it.
 order: 2
 parent: amv-ui

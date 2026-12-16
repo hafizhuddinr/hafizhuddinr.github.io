@@ -1,5 +1,6 @@
 ---
 title: Makara Perry, autonomous semi-submarine drone
+short: Makara Perry
 summary: A five-degree-of-freedom underwater vehicle with onboard vision that took 2nd place at the 2022 national unmanned boat contest.
 order: 1
 parent: amv-ui

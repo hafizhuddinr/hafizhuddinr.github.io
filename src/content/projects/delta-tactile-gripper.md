@@ -1,5 +1,6 @@
 ---
 title: Tactile three-finger gripper for a legged mobile manipulator
+short: Delta gripper
 summary: A lightweight gripper with vision-based tactile fingertips, built so a Kinova arm on a robot dog can open doors, press buttons and turn valves.
 order: 1
 publish: draft
