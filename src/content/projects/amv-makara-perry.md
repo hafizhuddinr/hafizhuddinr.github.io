@@ -13,11 +13,12 @@ tools: [Nvidia Jetson Xavier NX, Razer Kiyo X camera, depth sensor, acrylic encl
 coverHint: Makara Perry out of the water, side view
 competitions:
   - { event: "KKCTBN (National Unmanned Fast Boat Contest)", year: "2022", category: "Autonomous semi-submarine drone, performance and prototype", result: "2nd" }
+sources:
+  - { title: "Makara Perry at KKCTBN 2022, Faculty of Engineering UI", url: "https://eng.ui.ac.id/en/?p=18143" }
 todo:
   - "frame, thrusters, waterproofing, wiring? Describe one design decision in detail."
   - Fill my role (which parts I designed or built)
   - Add dimensions, mass, battery, max depth if known
-  - Sources so far - eng.ui.ac.id news article (28 Nov 2022), ui.info_ Instagram post (25 Nov 2022)
   - Use own photos; the Instagram images belong to UI
 ---
 

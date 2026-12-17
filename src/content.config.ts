@@ -39,6 +39,9 @@ const projects = defineCollection({
     // Key figures (optional): only numbers you can back up
     figures: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
 
+    // Where the facts on the page come from (shown at the bottom)
+    sources: z.array(z.object({ title: z.string(), url: z.string().url().optional(), note: z.string().optional() })).default([]),
+
     // Private notes for yourself, never rendered
     todo: z.array(z.string()).default([]),
   }),

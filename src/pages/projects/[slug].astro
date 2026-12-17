@@ -104,6 +104,15 @@ const rows = [
       </section>
     )}
 
+    {d.sources.length > 0 && (
+      <section class="section">
+        <h2>Sources</h2>
+        <ul class="sources">{d.sources.map((src) => (
+          <li>{src.url ? <a href={src.url} rel="noopener">{src.title}</a> : src.title}{src.note && <span class="note"> ({src.note})</span>}</li>
+        ))}</ul>
+      </section>
+    )}
+
     {next.id !== project.id && (
       <p class="next ui">{parent ? 'Next build' : 'Next project'}: <a href={url(`projects/${next.id}/`)}>{next.data.title}</a></p>
     )}
@@ -126,6 +135,8 @@ const rows = [
   .skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2); max-width: 48rem; }
   .skills a { display: inline-block; font-size: 0.875rem; padding: 3px 10px; border: var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; }
   .skills a:hover { border-color: var(--accent); color: var(--accent); }
+  .sources { font-size: var(--fs-small); padding-left: 1.1rem; max-width: 48rem; display: grid; gap: var(--s2); }
+  .sources .note { color: var(--steel); }
   .next { margin-top: var(--s8); padding-top: var(--s4); border-top: var(--line); }
   @media (max-width: 52rem) { .top { grid-template-columns: 1fr; } }
 </style>
